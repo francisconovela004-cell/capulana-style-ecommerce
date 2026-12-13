@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiggy Fashion — Moda moçambicana</title>
+  <meta name="description" content="Roupa e acessórios com estilo moçambicano. Escolhe, adiciona ao carrinho e encomenda pelo WhatsApp.">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="container topo-conteudo">
+    <a href="#" class="logo">JIGGY<span>FASHION</span></a>
+    <button class="btn-carrinho" id="abrirCarrinho" aria-label="Abrir carrinho">
+      🛒 Carrinho <span class="contador" id="contador">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="heroi">
+  <div class="container">
+    <h1>Abof-all about fashion</h1>
+    <p>Escolhe a tua peça, adiciona ao carrinho e finaliza a encomenda directamente pelo WhatsApp.</p>
+    <a href="#catalogo" class="btn btn-primario">Ver catálogo</a>
+  </div>
+</section>
+
+<main class="container" id="catalogo">
+  <div class="ferramentas">
+    <input type="search" id="pesquisa" placeholder="Pesquisar peça..." aria-label="Pesquisar">
+    <div class="filtros" id="filtros">
+      <button class="filtro activo" data-cat="todos">Todos</button>
+      <button class="filtro" data-cat="mulher">Mulher</button>
+      <button class="filtro" data-cat="homem">Homem</button>
+      <button class="filtro" data-cat="crianca">Criança</button>
+      <button class="filtro" data-cat="acessorios">Acessórios</button>
+    </div>
+  </div>
+
+  <p class="estado" id="estado">A carregar produtos...</p>
+  <div class="grelha" id="grelha"></div>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>Jiggy Fashion</strong> · Maputo, Moçambique</p>
+    <p>Pagamento na entrega, M-Pesa ou e-Mola · Entregas em Maputo e Matola</p>
+  </div>
+</footer>
+
+<!-- Carrinho lateral -->
+<div class="fundo" id="fundo"></div>
+<aside class="carrinho" id="carrinho" aria-label="Carrinho de compras">
+  <div class="carrinho-topo">
+    <h2>O teu carrinho</h2>
+    <button id="fecharCarrinho" aria-label="Fechar">✕</button>
+  </div>
+
+  <div class="carrinho-itens" id="itens"></div>
+
+  <div class="carrinho-rodape" id="carrinhoRodape">
+    <div class="total-linha"><span>Total</span><strong id="total">0,00 MT</strong></div>
+
+    <form id="formEncomenda" novalidate>
+      <label>Nome
+        <input type="text" id="nome" required maxlength="120" placeholder="O teu nome">
+      </label>
+      <label>Telefone
+        <input type="tel" id="telefone" required maxlength="20" placeholder="+258">
+      </label>
+      <label>Bairro / Endereço de entrega
+        <input type="text" id="bairro" required maxlength="120" placeholder="Ex.: Matendene, Maputo">
+      </label>
+      <p class="erro" id="erro" hidden></p>
+      <button type="submit" class="btn btn-whatsapp">Encomendar pelo WhatsApp</button>
+    </form>
+  </div>
+</aside>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
